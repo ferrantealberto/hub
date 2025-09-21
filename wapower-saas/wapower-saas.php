@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WAPower SaaS
  * Description: Sistema SaaS unificato per la gestione di WhatsApp Business API con risponditore automatico e QR Code Builder. Unisce le funzionalità di Wasenderapi Manager Pro, WhatsApp Triggers, WaSender Multi e WA Dashboard.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Alby - WebLab Factory
  * Text Domain: wapower-saas
  * Domain Path: /languages
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Definisci costanti del plugin
-define('WAPOWER_VERSION', '1.0.5'); // Versione DEFINITIVA - Tutti errori e CSS risolti
+define('WAPOWER_VERSION', '1.0.6'); // Versione DEFINITIVA - Tutti errori e CSS risolti
 define('WAPOWER_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WAPOWER_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('WAPOWER_PLUGIN_BASENAME', plugin_basename(__FILE__));

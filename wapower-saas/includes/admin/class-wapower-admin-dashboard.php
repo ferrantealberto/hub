@@ -134,19 +134,25 @@ class WAPower_Admin_Dashboard {
      * Enqueue degli script amministratore
      */
     public function enqueue_admin_scripts($hook) {
-        // Lista delle pagine WAPower dove caricare gli assets
+        // Lista delle pagine WAPower dove caricare gli assets (NOMI CORRETTI!)
         $wapower_pages = array(
-            'toplevel_page_wapower',
-            'wapower_page_wapower-tenants',
-            'wapower_page_wapower-plans', 
-            'wapower_page_wapower-stats',
-            'wapower_page_wapower-settings'
+            'toplevel_page_wapower-saas',        // Menu principale
+            'wapower-saas_page_wapower-tenants', // Sottomenu Tenant  
+            'wapower-saas_page_wapower-plans',   // Sottomenu Piani
+            'wapower-saas_page_wapower-stats',   // Sottomenu Statistiche
+            'wapower-saas_page_wapower-settings' // Sottomenu Impostazioni
         );
+        
+        // DEBUG: Log quale hook viene chiamato
+        error_log('WAPower CSS Hook: ' . $hook);
         
         // Carica solo nelle pagine WAPower o se contiene wapower nel nome
         if (!in_array($hook, $wapower_pages) && strpos($hook, 'wapower') === false) {
+            error_log('WAPower CSS: Hook non trovato, non carico CSS');
             return;
         }
+        
+        error_log('WAPower CSS: Carico CSS per hook ' . $hook);
         
         // CSS amministratore
         wp_enqueue_style(

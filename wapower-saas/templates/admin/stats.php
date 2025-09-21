@@ -55,17 +55,38 @@ switch ($date_range) {
         $end_date = date('Y-m-d');
 }
 
-// Get comprehensive system statistics
+// Get comprehensive system statistics with safe defaults
 $system_stats = $tenant_manager->get_system_stats($start_date, $end_date);
+if (!is_array($system_stats)) {
+    $system_stats = array(
+        'total_tenants' => 0,
+        'active_tenants' => 0, 
+        'total_messages' => 0,
+        'total_conversations' => 0,
+        'tenants_change' => 0,
+        'messages_change' => 0,
+        'conversations_change' => 0,
+        'avg_messages_per_tenant' => 0
+    );
+}
 
-// Get tenant performance data
+// Get tenant performance data with safe defaults
 $tenant_performance = $tenant_manager->get_tenant_performance($start_date, $end_date, 10);
+if (!is_array($tenant_performance)) {
+    $tenant_performance = array();
+}
 
-// Get plan usage statistics
+// Get plan usage statistics with safe defaults
 $plan_stats = $plan_manager->get_plan_usage_stats($start_date, $end_date);
+if (!is_array($plan_stats)) {
+    $plan_stats = array();
+}
 
-// Get daily system statistics for charts
+// Get daily system statistics for charts with safe defaults
 $daily_system_stats = $tenant_manager->get_daily_system_stats($start_date, $end_date);
+if (!is_array($daily_system_stats)) {
+    $daily_system_stats = array();
+}
 
 // Prepare chart data
 $chart_labels = array();
@@ -74,19 +95,29 @@ $total_conversations_data = array();
 $active_tenants_data = array();
 $api_calls_data = array();
 
-foreach ($daily_system_stats as $day_stat) {
-    $chart_labels[] = date('M j', strtotime($day_stat['date']));
-    $total_messages_data[] = (int) $day_stat['total_messages'];
-    $total_conversations_data[] = (int) $day_stat['total_conversations'];
-    $active_tenants_data[] = (int) $day_stat['active_tenants'];
-    $api_calls_data[] = (int) $day_stat['api_calls'];
+if (!empty($daily_system_stats)) {
+    foreach ($daily_system_stats as $day_stat) {
+        if (is_array($day_stat)) {
+            $chart_labels[] = date('M j', strtotime($day_stat['date'] ?? date('Y-m-d')));
+            $total_messages_data[] = (int) ($day_stat['total_messages'] ?? 0);
+            $total_conversations_data[] = (int) ($day_stat['total_conversations'] ?? 0);
+            $active_tenants_data[] = (int) ($day_stat['active_tenants'] ?? 0);
+            $api_calls_data[] = (int) ($day_stat['api_calls'] ?? 0);
+        }
+    }
 }
 
-// Get revenue data if available
+// Get revenue data if available with safe defaults
 $revenue_data = $plan_manager->get_revenue_stats($start_date, $end_date);
+if (!is_array($revenue_data)) {
+    $revenue_data = array();
+}
 
-// Get top performing features
+// Get top performing features with safe defaults
 $feature_usage = $tenant_manager->get_feature_usage_stats($start_date, $end_date);
+if (!is_array($feature_usage)) {
+    $feature_usage = array();
+}
 ?>
 
 <div class="wrap wapower-admin-stats">
@@ -146,22 +177,25 @@ $feature_usage = $tenant_manager->get_feature_usage_stats($start_date, $end_date
                 <div class="stat-content">
                     <h3><?php echo esc_html__('Total Tenants', 'wapower-saas'); ?></h3>
                     <div class="stat-number">
-                        <?php echo number_format($system_stats['total_tenants']); ?>
+                        <?php echo number_format(isset($system_stats['total_tenants']) ? $system_stats['total_tenants'] : 0); ?>
                     </div>
-                    <div class="stat-change <?php echo $system_stats['tenants_change'] > 0 ? 'positive' : ($system_stats['tenants_change'] < 0 ? 'negative' : 'neutral'); ?>">
-                        <?php if ($system_stats['tenants_change'] > 0): ?>
+                    <div class="stat-change <?php 
+                        $tenants_change = isset($system_stats['tenants_change']) ? $system_stats['tenants_change'] : 0;
+                        echo $tenants_change > 0 ? 'positive' : ($tenants_change < 0 ? 'negative' : 'neutral'); 
+                    ?>">
+                        <?php if ($tenants_change > 0): ?>
                             <span class="dashicons dashicons-arrow-up-alt"></span>
-                            +<?php echo number_format($system_stats['tenants_change']); ?>
-                        <?php elseif ($system_stats['tenants_change'] < 0): ?>
+                            +<?php echo number_format($tenants_change); ?>
+                        <?php elseif ($tenants_change < 0): ?>
                             <span class="dashicons dashicons-arrow-down-alt"></span>
-                            <?php echo number_format($system_stats['tenants_change']); ?>
+                            <?php echo number_format($tenants_change); ?>
                         <?php else: ?>
                             <span class="dashicons dashicons-minus"></span>
                             <?php echo esc_html__('No change', 'wapower-saas'); ?>
                         <?php endif; ?>
                     </div>
                     <div class="stat-description">
-                        <?php printf(esc_html__('%d active this period', 'wapower-saas'), $system_stats['active_tenants']); ?>
+                        <?php printf(esc_html__('%d active this period', 'wapower-saas'), isset($system_stats['active_tenants']) ? $system_stats['active_tenants'] : 0); ?>
                     </div>
                 </div>
             </div>
@@ -175,22 +209,25 @@ $feature_usage = $tenant_manager->get_feature_usage_stats($start_date, $end_date
                 <div class="stat-content">
                     <h3><?php echo esc_html__('Messages Sent', 'wapower-saas'); ?></h3>
                     <div class="stat-number">
-                        <?php echo number_format($system_stats['total_messages']); ?>
+                        <?php echo number_format(isset($system_stats['total_messages']) ? $system_stats['total_messages'] : 0); ?>
                     </div>
-                    <div class="stat-change <?php echo $system_stats['messages_change'] > 0 ? 'positive' : ($system_stats['messages_change'] < 0 ? 'negative' : 'neutral'); ?>">
-                        <?php if ($system_stats['messages_change'] > 0): ?>
+                    <div class="stat-change <?php 
+                        $messages_change = isset($system_stats['messages_change']) ? $system_stats['messages_change'] : 0;
+                        echo $messages_change > 0 ? 'positive' : ($messages_change < 0 ? 'negative' : 'neutral'); 
+                    ?>">
+                        <?php if ($messages_change > 0): ?>
                             <span class="dashicons dashicons-arrow-up-alt"></span>
-                            +<?php echo number_format($system_stats['messages_change']); ?>
-                        <?php elseif ($system_stats['messages_change'] < 0): ?>
+                            +<?php echo number_format($messages_change); ?>
+                        <?php elseif ($messages_change < 0): ?>
                             <span class="dashicons dashicons-arrow-down-alt"></span>
-                            <?php echo number_format($system_stats['messages_change']); ?>
+                            <?php echo number_format($messages_change); ?>
                         <?php else: ?>
                             <span class="dashicons dashicons-minus"></span>
                             <?php echo esc_html__('No change', 'wapower-saas'); ?>
                         <?php endif; ?>
                     </div>
                     <div class="stat-description">
-                        <?php printf(esc_html__('%.1f avg per tenant', 'wapower-saas'), $system_stats['avg_messages_per_tenant']); ?>
+                        <?php printf(esc_html__('%.1f avg per tenant', 'wapower-saas'), isset($system_stats['avg_messages_per_tenant']) ? $system_stats['avg_messages_per_tenant'] : 0); ?>
                     </div>
                 </div>
             </div>
@@ -204,9 +241,12 @@ $feature_usage = $tenant_manager->get_feature_usage_stats($start_date, $end_date
                 <div class="stat-content">
                     <h3><?php echo esc_html__('Conversations', 'wapower-saas'); ?></h3>
                     <div class="stat-number">
-                        <?php echo number_format($system_stats['total_conversations']); ?>
+                        <?php echo number_format(isset($system_stats['total_conversations']) ? $system_stats['total_conversations'] : 0); ?>
                     </div>
-                    <div class="stat-change <?php echo $system_stats['conversations_change'] > 0 ? 'positive' : ($system_stats['conversations_change'] < 0 ? 'negative' : 'neutral'); ?>">
+                    <div class="stat-change <?php 
+                        $conversations_change = isset($system_stats['conversations_change']) ? $system_stats['conversations_change'] : 0;
+                        echo $conversations_change > 0 ? 'positive' : ($conversations_change < 0 ? 'negative' : 'neutral'); 
+                    ?>">
                         <?php if ($system_stats['conversations_change'] > 0): ?>
                             <span class="dashicons dashicons-arrow-up-alt"></span>
                             +<?php echo number_format($system_stats['conversations_change']); ?>
