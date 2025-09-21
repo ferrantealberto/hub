@@ -1,0 +1,1059 @@
+/**
+ * WAPower SaaS Admin Styles
+ * 
+ * Main stylesheet for admin dashboard interface
+ * Based on wa-dashboard-final-FUNZIONANTE design
+ *
+ * @package WAPowerSaaS
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Base Styles & Variables
+   ========================================================================== */
+
+:root {
+    --wapower-primary: #0073aa;
+    --wapower-primary-dark: #005a87;
+    --wapower-success: #46b450;
+    --wapower-warning: #f56e28;
+    --wapower-danger: #d63638;
+    --wapower-info: #00a0d2;
+    
+    --wapower-gray-50: #f9f9f9;
+    --wapower-gray-100: #f1f1f1;
+    --wapower-gray-200: #e0e0e0;
+    --wapower-gray-300: #ccc;
+    --wapower-gray-400: #999;
+    --wapower-gray-500: #666;
+    --wapower-gray-600: #555;
+    --wapower-gray-700: #333;
+    --wapower-gray-800: #23282d;
+    --wapower-gray-900: #1d2327;
+    
+    --wapower-border-radius: 8px;
+    --wapower-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    --wapower-shadow-lg: 0 4px 8px rgba(0,0,0,0.15);
+    --wapower-shadow-xl: 0 10px 25px rgba(0,0,0,0.2);
+    
+    --wapower-transition: all 0.3s ease;
+    --wapower-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   Layout & Container Styles
+   ========================================================================== */
+
+.wapower-admin-dashboard,
+.wapower-tenants,
+.wapower-plans {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-family: var(--wapower-font-family);
+}
+
+.wapower-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--wapower-gray-200);
+}
+
+.wapower-header h1 {
+    color: var(--wapower-gray-800);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: var(--wapower-border-radius);
+    transition: var(--wapower-transition);
+}
+
+.header-actions .button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+/* ==========================================================================
+   Card Components
+   ========================================================================== */
+
+.wapower-card {
+    background: #fff;
+    border: 1px solid var(--wapower-gray-200);
+    border-radius: var(--wapower-border-radius);
+    box-shadow: var(--wapower-shadow);
+    transition: var(--wapower-transition);
+    overflow: hidden;
+}
+
+.wapower-card:hover {
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.wapower-card-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--wapower-gray-200);
+    background: var(--wapower-gray-50);
+}
+
+.wapower-card-header h2,
+.wapower-card-header h3 {
+    margin: 0;
+    color: var(--wapower-gray-800);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.wapower-card-body {
+    padding: 20px;
+}
+
+.wapower-card-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--wapower-gray-200);
+    background: var(--wapower-gray-50);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Grid Layouts
+   ========================================================================== */
+
+.wapower-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.wapower-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.wapower-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.wapower-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.wapower-grid-auto {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ==========================================================================
+   Statistics Cards
+   ========================================================================== */
+
+.stats-overview {
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--wapower-gray-200);
+    border-radius: var(--wapower-border-radius);
+    padding: 20px;
+    box-shadow: var(--wapower-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: var(--wapower-transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--wapower-primary);
+}
+
+.stat-card.stat-success::before {
+    background: var(--wapower-success);
+}
+
+.stat-card.stat-warning::before {
+    background: var(--wapower-warning);
+}
+
+.stat-card.stat-danger::before {
+    background: var(--wapower-danger);
+}
+
+.stat-card.stat-info::before {
+    background: var(--wapower-info);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wapower-primary);
+    color: #fff;
+    font-size: 20px;
+}
+
+.stat-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 13px;
+    color: var(--wapower-gray-500);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--wapower-gray-800);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-change {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-change.positive {
+    color: var(--wapower-success);
+}
+
+.stat-change.negative {
+    color: var(--wapower-danger);
+}
+
+.stat-change.neutral {
+    color: var(--wapower-gray-500);
+}
+
+.stat-description {
+    font-size: 12px;
+    color: var(--wapower-gray-500);
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.wapower-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--wapower-border-radius);
+    overflow: hidden;
+    box-shadow: var(--wapower-shadow);
+}
+
+.wapower-table th {
+    background: var(--wapower-gray-50);
+    color: var(--wapower-gray-800);
+    font-weight: 600;
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 2px solid var(--wapower-gray-200);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.wapower-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--wapower-gray-200);
+    vertical-align: middle;
+}
+
+.wapower-table tbody tr {
+    transition: var(--wapower-transition);
+}
+
+.wapower-table tbody tr:hover {
+    background: var(--wapower-gray-50);
+}
+
+.wapower-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   Status Badges
+   ========================================================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-active {
+    background: rgba(70, 180, 80, 0.1);
+    color: var(--wapower-success);
+}
+
+.status-inactive {
+    background: rgba(214, 54, 56, 0.1);
+    color: var(--wapower-danger);
+}
+
+.status-pending {
+    background: rgba(245, 110, 40, 0.1);
+    color: var(--wapower-warning);
+}
+
+.status-trial {
+    background: rgba(0, 160, 210, 0.1);
+    color: var(--wapower-info);
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.wapower-form-row {
+    margin-bottom: 20px;
+}
+
+.wapower-form-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--wapower-gray-800);
+    font-size: 14px;
+}
+
+.wapower-form-row .required {
+    color: var(--wapower-danger);
+    margin-left: 2px;
+}
+
+.wapower-input,
+.wapower-select,
+.wapower-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--wapower-gray-200);
+    border-radius: var(--wapower-border-radius);
+    font-size: 14px;
+    transition: var(--wapower-transition);
+    background: #fff;
+}
+
+.wapower-input:focus,
+.wapower-select:focus,
+.wapower-textarea:focus {
+    outline: none;
+    border-color: var(--wapower-primary);
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.1);
+}
+
+.wapower-input.error,
+.wapower-select.error,
+.wapower-textarea.error {
+    border-color: var(--wapower-danger);
+}
+
+.wapower-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.wapower-form-help {
+    font-size: 12px;
+    color: var(--wapower-gray-500);
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.wapower-form-error {
+    color: var(--wapower-danger);
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.wapower-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 2px solid transparent;
+    border-radius: var(--wapower-border-radius);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--wapower-transition);
+    line-height: 1;
+    gap: 6px;
+}
+
+.wapower-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.2);
+}
+
+.wapower-btn-primary {
+    background: var(--wapower-primary);
+    color: #fff;
+}
+
+.wapower-btn-primary:hover {
+    background: var(--wapower-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.wapower-btn-secondary {
+    background: transparent;
+    color: var(--wapower-gray-700);
+    border-color: var(--wapower-gray-300);
+}
+
+.wapower-btn-secondary:hover {
+    background: var(--wapower-gray-50);
+    border-color: var(--wapower-gray-400);
+    transform: translateY(-1px);
+}
+
+.wapower-btn-success {
+    background: var(--wapower-success);
+    color: #fff;
+}
+
+.wapower-btn-success:hover {
+    background: #3ba644;
+    transform: translateY(-1px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.wapower-btn-warning {
+    background: var(--wapower-warning);
+    color: #fff;
+}
+
+.wapower-btn-warning:hover {
+    background: #e55a1f;
+    transform: translateY(-1px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.wapower-btn-danger {
+    background: var(--wapower-danger);
+    color: #fff;
+}
+
+.wapower-btn-danger:hover {
+    background: #c62d2f;
+    transform: translateY(-1px);
+    box-shadow: var(--wapower-shadow-lg);
+}
+
+.wapower-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.wapower-btn-lg {
+    padding: 14px 24px;
+    font-size: 16px;
+}
+
+.wapower-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   Action Buttons
+   ========================================================================== */
+
+.action-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--wapower-gray-500);
+    cursor: pointer;
+    transition: var(--wapower-transition);
+    font-size: 14px;
+}
+
+.action-btn:hover {
+    background: var(--wapower-gray-100);
+    color: var(--wapower-gray-700);
+}
+
+.action-btn.edit:hover {
+    background: rgba(0, 115, 170, 0.1);
+    color: var(--wapower-primary);
+}
+
+.action-btn.delete:hover {
+    background: rgba(214, 54, 56, 0.1);
+    color: var(--wapower-danger);
+}
+
+.action-btn.view:hover {
+    background: rgba(0, 160, 210, 0.1);
+    color: var(--wapower-info);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+
+.wapower-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.wapower-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.wapower-modal-content {
+    background: #fff;
+    border-radius: var(--wapower-border-radius);
+    box-shadow: var(--wapower-shadow-xl);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(-20px) scale(0.95);
+    transition: var(--wapower-transition);
+}
+
+.wapower-modal.active .wapower-modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.wapower-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--wapower-gray-200);
+}
+
+.wapower-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--wapower-gray-800);
+}
+
+.wapower-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--wapower-gray-500);
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--wapower-transition);
+}
+
+.wapower-modal-close:hover {
+    background: var(--wapower-gray-100);
+    color: var(--wapower-gray-700);
+}
+
+.wapower-modal-body {
+    padding: 20px;
+}
+
+.wapower-modal-footer {
+    padding: 20px;
+    border-top: 1px solid var(--wapower-gray-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   Loading States
+   ========================================================================== */
+
+.wapower-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--wapower-gray-500);
+    font-size: 14px;
+}
+
+.wapower-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--wapower-gray-200);
+    border-top: 2px solid var(--wapower-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Activity Feed
+   ========================================================================== */
+
+.activity-feed {
+    background: #fff;
+    border-radius: var(--wapower-border-radius);
+    box-shadow: var(--wapower-shadow);
+    overflow: hidden;
+}
+
+.activity-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--wapower-gray-200);
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: var(--wapower-transition);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item:hover {
+    background: var(--wapower-gray-50);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.activity-icon.success {
+    background: rgba(70, 180, 80, 0.1);
+    color: var(--wapower-success);
+}
+
+.activity-icon.warning {
+    background: rgba(245, 110, 40, 0.1);
+    color: var(--wapower-warning);
+}
+
+.activity-icon.info {
+    background: rgba(0, 160, 210, 0.1);
+    color: var(--wapower-info);
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-title {
+    font-weight: 600;
+    color: var(--wapower-gray-800);
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.activity-description {
+    color: var(--wapower-gray-600);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.activity-time {
+    font-size: 12px;
+    color: var(--wapower-gray-500);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Progress Bars
+   ========================================================================== */
+
+.progress-bar {
+    background: var(--wapower-gray-200);
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--wapower-primary);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.progress-fill.success {
+    background: var(--wapower-success);
+}
+
+.progress-fill.warning {
+    background: var(--wapower-warning);
+}
+
+.progress-fill.danger {
+    background: var(--wapower-danger);
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--wapower-gray-600);
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Alerts & Notices
+   ========================================================================== */
+
+.wapower-alert {
+    padding: 16px 20px;
+    border-radius: var(--wapower-border-radius);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.wapower-alert-icon {
+    font-size: 18px;
+    margin-top: 1px;
+}
+
+.wapower-alert-content {
+    flex: 1;
+}
+
+.wapower-alert-title {
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.wapower-alert-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.wapower-alert.success {
+    background: rgba(70, 180, 80, 0.1);
+    border: 1px solid rgba(70, 180, 80, 0.2);
+    color: var(--wapower-success);
+}
+
+.wapower-alert.warning {
+    background: rgba(245, 110, 40, 0.1);
+    border: 1px solid rgba(245, 110, 40, 0.2);
+    color: var(--wapower-warning);
+}
+
+.wapower-alert.danger {
+    background: rgba(214, 54, 56, 0.1);
+    border: 1px solid rgba(214, 54, 56, 0.2);
+    color: var(--wapower-danger);
+}
+
+.wapower-alert.info {
+    background: rgba(0, 160, 210, 0.1);
+    border: 1px solid rgba(0, 160, 210, 0.2);
+    color: var(--wapower-info);
+}
+
+/* ==========================================================================
+   Empty States
+   ========================================================================== */
+
+.wapower-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border-radius: var(--wapower-border-radius);
+    box-shadow: var(--wapower-shadow);
+}
+
+.wapower-empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: var(--wapower-gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--wapower-gray-400);
+}
+
+.wapower-empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--wapower-gray-800);
+    margin: 0 0 10px 0;
+}
+
+.wapower-empty-description {
+    color: var(--wapower-gray-600);
+    margin: 0 0 25px 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .wapower-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .wapower-admin-dashboard,
+    .wapower-tenants,
+    .wapower-plans {
+        padding: 0 15px;
+    }
+    
+    .wapower-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .wapower-grid-2,
+    .wapower-grid-3,
+    .wapower-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .wapower-modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .wapower-table {
+        font-size: 14px;
+    }
+    
+    .wapower-table th,
+    .wapower-table td {
+        padding: 12px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wapower-header h1 {
+        font-size: 20px;
+    }
+    
+    .header-actions {
+        width: 100%;
+    }
+    
+    .wapower-card-body,
+    .wapower-card-header {
+        padding: 15px;
+    }
+    
+    .stat-card {
+        padding: 15px;
+    }
+    
+    .activity-item {
+        padding: 12px 15px;
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .wapower-modal,
+    .header-actions,
+    .action-buttons {
+        display: none !important;
+    }
+    
+    .wapower-card,
+    .wapower-table {
+        box-shadow: none !important;
+        border: 1px solid var(--wapower-gray-300) !important;
+    }
+    
+    .wapower-admin-dashboard,
+    .wapower-tenants,
+    .wapower-plans {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   Accessibility Improvements
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.screen-reader-text {
+    position: absolute !important;
+    clip: rect(1px, 1px, 1px, 1px);
+    word-wrap: normal !important;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}
+
+.wapower-btn:focus-visible,
+.wapower-input:focus-visible,
+.wapower-select:focus-visible,
+.wapower-textarea:focus-visible {
+    outline: 2px solid var(--wapower-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Dark Mode Support
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    .wapower-card,
+    .wapower-modal-content,
+    .activity-feed {
+        background: var(--wapower-gray-800);
+        border-color: var(--wapower-gray-600);
+        color: var(--wapower-gray-100);
+    }
+    
+    .wapower-card-header,
+    .wapower-card-footer,
+    .wapower-modal-header,
+    .wapower-modal-footer {
+        background: var(--wapower-gray-700);
+        border-color: var(--wapower-gray-600);
+    }
+    
+    .wapower-input,
+    .wapower-select,
+    .wapower-textarea {
+        background: var(--wapower-gray-700);
+        border-color: var(--wapower-gray-600);
+        color: var(--wapower-gray-100);
+    }
+    
+    .wapower-table {
+        background: var(--wapower-gray-800);
+    }
+    
+    .wapower-table th {
+        background: var(--wapower-gray-700);
+    }
+}
